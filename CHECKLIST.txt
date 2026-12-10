@@ -1,0 +1,24 @@
+REMOTESCREEN 0.1.0 - checklist
+
+TESTED HERE (ARM emulator, Akai's 3.10.1 program, Akai's test-pattern screen):
+[x] Akai's option parser runs from the starter and prints Akai's own help
+[x] Akai's server starts alone ("serving 1280x800 32bpp ... (password required)"); MPC itself does not start
+[x] login with the right password: accepted, server proof correct
+[x] wrong password: refused with "authentication failed"
+[x] screen description 1280x800, updates arrive and are acknowledged (~25 updates/s in the emulator),
+    LZ4 tiles decode to the exact size, JPEG and solid tiles also sent, adaptive quality switches level
+[x] waiter: nothing runs until a viewer connects; server starts on connect; stops 5 s after the last viewer
+[x] reconnecting three times in a row, two viewers at once
+[x] safety check refuses to run if the program is not the exact 3.10.1 MPC
+[x] manage.sh and run_remotescreen.sh pass sh -n
+
+NOT TESTED - needs your Force (3.9.1):
+[ ] REMOTESCREEN-install.bat copies and prints "WAITING for a viewer on port 7447"
+[ ] 3.10.1's loader and libraries start on 3.9.1's kernel (REMOTESCREEN-log.bat shows "serving ..." after you connect)
+[ ] Akai's viewer on the PC connects and shows the Force screen the right way up (Akai's --rotation auto)
+[ ] lag: REMOTESCREEN-log.bat after 1 minute of viewing shows Akai's stats line (ack round trip, cpu %)
+[ ] Control on: mouse click = touch on the Force (MPC 3.9.1 picking up the virtual "remote-screen touch")
+[ ] mouse wheel / keyboard: what they do on 3.9.1
+[ ] after closing the viewer, the log shows "server stopped, waiting again"
+[ ] after a Force reboot the waiter is back by itself
+[ ] Akai's viewer remembers the password or not
